@@ -1,0 +1,31 @@
+name: Presence emitter tests
+
+on:
+  push:
+  pull_request:
+    paths:
+      - 'emitter/**'
+      - '.github/workflows/emitter-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            emitter/requirements.txt
+            emitter/requirements-test.txt
+      - name: Install the declared emitter test environment
+        run: python -m pip install --disable-pip-version-check -r emitter/requirements-test.txt
+      - name: Run emitter pytest suite
+        run: python -m pytest -q emitter/tests

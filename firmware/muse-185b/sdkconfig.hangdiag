@@ -1,0 +1,22 @@
+# T-5856 battery-capture hang diagnostic overlay (bench only, never ship).
+# Upstream turns both watchdogs off (PSRAM cache stalls can outlast the 300 ms
+# int-WDT default), so a hang never resets. Generous windows here: a reset
+# lands in GAUGE.CSV's next '# boot' line as reset_reason 5 (INT_WDT),
+# 6 (TASK_WDT) or 7 (the RTC watchdog the board arms when TASK_WDT is on).
+CONFIG_ESP_INT_WDT=y
+CONFIG_ESP_INT_WDT_TIMEOUT_MS=3000
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=20
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=y
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=y
+# A watchdog panic writes an ELF core dump of every task to the coredump
+# partition; read it back over USB (esptool read-flash 0xE30000 0x100000)
+# and decode with esp-coredump against this build's ELF.
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+CONFIG_ESP_COREDUMP_DATA_FORMAT_ELF=y
+CONFIG_ESP_COREDUMP_CHECKSUM_SHA256=y
+# Task stacks only: full DRAM capture does not fit the 1 MB partition
+# ("Not enough space to save core dump!"), which left every dump empty.
+CONFIG_ESP_COREDUMP_CAPTURE_DRAM=n

@@ -1,0 +1,13 @@
+# Raw-capture retention sweep. Deletes only acknowledged nights.
+[Unit]
+Description=Mote raw-capture retention sweep
+RequiresMountsFor=/var/lib/mote-capture
+
+[Service]
+Type=oneshot
+User=mote-rx
+Group=mote-rx
+ExecStart=/usr/bin/python3 /opt/mote-receiver/mote_retention.py --root /var/lib/mote-capture --acks /var/lib/mote-capture/_acks
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mote-capture

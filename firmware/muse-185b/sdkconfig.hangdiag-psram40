@@ -1,0 +1,6 @@
+# T-5856 bisect overlay, applied after sdkconfig.hangdiag: the interrupt
+# watchdog reset the Mote on battery (reset_reason 5) with no core dump, which
+# points at a CPU stalled on the memory bus. Test marginal PSRAM timing by
+# halving the octal PSRAM clock (80 -> 40 MHz). Bench only.
+CONFIG_SPIRAM_SPEED_80M=n
+CONFIG_SPIRAM_SPEED_40M=y

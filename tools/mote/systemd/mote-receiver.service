@@ -1,0 +1,21 @@
+# Mote nightly capture receiver. Private network only; adapt the paths.
+[Unit]
+Description=Mote nightly capture receiver
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/var/lib/mote-capture
+
+[Service]
+User=mote-rx
+Group=mote-rx
+ExecStart=/usr/bin/python3 /opt/mote-receiver/mote_receiver.py --root /var/lib/mote-capture --tokens /etc/mote-receiver/tokens --port 8790
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mote-capture
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

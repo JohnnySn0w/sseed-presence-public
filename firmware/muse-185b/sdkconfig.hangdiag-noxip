@@ -1,0 +1,7 @@
+# T-5856 bisect overlay, applied after sdkconfig.hangdiag: run code and
+# read-only data from flash through the cache instead of copying them into
+# octal PSRAM, so a stuck PSRAM transaction can no longer stall instruction
+# fetch (and the watchdog's panic handler). Bench only.
+CONFIG_SPIRAM_XIP_FROM_PSRAM=n
+CONFIG_SPIRAM_FETCH_INSTRUCTIONS=n
+CONFIG_SPIRAM_RODATA=n

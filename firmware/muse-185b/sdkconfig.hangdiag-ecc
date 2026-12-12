@@ -1,0 +1,4 @@
+# T-5856 bisect overlay, applied after sdkconfig.hangdiag: keep octal PSRAM at
+# 80 MHz but turn on MSPI ECC, the fallback if 40 MHz fixes the hang but costs
+# too much throughput. Bench only.
+CONFIG_SPIRAM_ECC_ENABLE=y

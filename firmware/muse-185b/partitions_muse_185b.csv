@@ -1,0 +1,15 @@
+# Name,    Type, SubType, Offset,   Size,    Flags
+# B-specific 16 MB layout. The existing OTA/NVS offsets stay unchanged so the
+# mapper image can upgrade in place; the otherwise-unused upper flash gains an
+# ESP-SR model partition.
+nvs,       data, nvs,     0x11000,  0xC000,
+otadata,   data, ota,     0x1D000,  0x2000,
+phy_init,  data, phy,     0x1F000,  0x1000,
+ota_0,     app,  ota_0,   0x20000,  4M,
+ota_1,     app,  ota_1,   0x420000, 4M,
+prod_data, data, 0x40,    0x820000, 0x1000,
+prod_bak,  data, 0x41,    0x821000, 0x1000,
+model,     data, spiffs,  0x830000, 0x600000,
+# T-5856: core dump (ELF) for the hang diagnostic; unused unless
+# CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH is set (sdkconfig.hangdiag).
+coredump,  data, coredump, 0xE30000, 0x100000,

@@ -1,0 +1,19 @@
+# v0 template -- not installed by this arc. HO installs from the main
+# checkout post-merge: copy to ~/.config/systemd/user/, then
+# `systemctl --user daemon-reload && systemctl --user enable --now sseed-presence-emitter.service`.
+# ExecStart's python3 must have `websockets` importable (a venv on PATH, or
+# system-wide install) -- that's an install-time decision, not encoded here.
+[Unit]
+Description=SSEED presence emitter (Stage 1 - agent_a activity feed + placeholder peer personas)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/sseed-presence
+Environment=SSEED_EMITTER_PORT=8787
+ExecStart=/usr/bin/env python3 -m emitter
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

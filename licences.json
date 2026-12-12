@@ -1,0 +1,3092 @@
+[
+ {
+  "component": "Inter variable font (mic-publisher app)",
+  "evidence": "licence text in carthing/apps/mic-publisher/src/fonts/Inter-OFL.txt -> OFL-1.1",
+  "kind": "asset/font",
+  "licence": "OFL-1.1",
+  "notes": "licence text shipped beside the font",
+  "redistributed": "yes: carthing/apps/mic-publisher/src/fonts/Inter-Variable.ttf",
+  "source": "https://github.com/rsms/inter",
+  "version": "-"
+ },
+ {
+  "component": "Inter variable font (presence app)",
+  "evidence": "licence text in carthing/apps/presence/src/fonts/Inter-OFL.txt -> OFL-1.1",
+  "kind": "asset/font",
+  "licence": "OFL-1.1",
+  "notes": "licence text shipped beside the font",
+  "redistributed": "yes: carthing/apps/presence/src/fonts/Inter-Variable.ttf",
+  "source": "https://github.com/rsms/inter",
+  "version": "-"
+ },
+ {
+  "component": "Outfit variable font (mic-publisher app)",
+  "evidence": "licence text in carthing/apps/mic-publisher/src/fonts/Outfit-OFL.txt -> OFL-1.1",
+  "kind": "asset/font",
+  "licence": "OFL-1.1",
+  "notes": "licence text shipped beside the font",
+  "redistributed": "yes: carthing/apps/mic-publisher/src/fonts/Outfit-Variable.ttf",
+  "source": "https://github.com/Outfitio/Outfit-Fonts",
+  "version": "-"
+ },
+ {
+  "component": "Outfit variable font (presence app)",
+  "evidence": "licence text in carthing/apps/presence/src/fonts/Outfit-OFL.txt -> OFL-1.1",
+  "kind": "asset/font",
+  "licence": "OFL-1.1",
+  "notes": "licence text shipped beside the font",
+  "redistributed": "yes: carthing/apps/presence/src/fonts/Outfit-Variable.ttf",
+  "source": "https://github.com/Outfitio/Outfit-Fonts",
+  "version": "-"
+ },
+ {
+  "component": "ESP-IDF (pinned toolchain image espressif/idf:v6.0.1)",
+  "evidence": "LICENSE file at espressif/esp-idf@v6.0.1",
+  "kind": "build-toolchain",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (container image pulled by CI)",
+  "source": "https://github.com/espressif/esp-idf",
+  "version": "v6.0.1"
+ },
+ {
+  "component": "Raspberry Pi Pico SDK (to build tools/jl-handshaker)",
+  "evidence": "LICENSE file at raspberrypi/pico-sdk@2.2.0",
+  "kind": "build-toolchain",
+  "licence": "BSD-3-Clause",
+  "notes": "",
+  "redistributed": "no (user-installed)",
+  "source": "https://github.com/raspberrypi/pico-sdk",
+  "version": "2.2.0"
+ },
+ {
+  "component": "jumpingmushroom/e87_badge (pip git dependency of tools/badge)",
+  "evidence": "LICENSE file at jumpingmushroom/e87_badge@v0.1.14",
+  "kind": "git-dependency",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed by the user)",
+  "source": "https://github.com/jumpingmushroom/e87_badge",
+  "version": "v0.1.14"
+ },
+ {
+  "component": "actions/checkout",
+  "evidence": "LICENSE file at actions/checkout@11d5960a3267",
+  "kind": "github-action",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (fetched by CI at run time)",
+  "source": "https://github.com/actions/checkout",
+  "version": "11d5960a3267 (v4)"
+ },
+ {
+  "component": "actions/setup-python",
+  "evidence": "LICENSE file at actions/setup-python@6d4fd22b2046",
+  "kind": "github-action",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (fetched by CI at run time)",
+  "source": "https://github.com/actions/setup-python",
+  "version": "6d4fd22b2046 (v7.1.0)"
+ },
+ {
+  "component": "actions/upload-artifact",
+  "evidence": "LICENSE file at actions/upload-artifact@ea165f8d65b6",
+  "kind": "github-action",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (fetched by CI at run time)",
+  "source": "https://github.com/actions/upload-artifact",
+  "version": "ea165f8d65b6 (v4.6.2)"
+ },
+ {
+  "component": "espressif/button",
+  "evidence": "registry record license=Custom; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-iot-solution.git",
+  "version": "4.2.3"
+ },
+ {
+  "component": "espressif/cjson",
+  "evidence": "registry record license=MIT; licence text license.txt -> MIT",
+  "kind": "idf-component",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/idf-extra-components.git",
+  "version": "1.7.19~2"
+ },
+ {
+  "component": "espressif/cmake_utilities",
+  "evidence": "registry record license=Apache-2.0; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "https://components.espressif.com/components/espressif/cmake_utilities",
+  "version": "0.5.3"
+ },
+ {
+  "component": "espressif/dl_fft",
+  "evidence": "registry record license=MIT; licence-text URL in the record is not retrievable; upstream repo espressif/esp-dl LICENSE -> MIT",
+  "kind": "idf-component",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-dl.git",
+  "version": "0.8.0"
+ },
+ {
+  "component": "espressif/esp-dl",
+  "evidence": "registry record license=MIT; licence text license.txt -> MIT",
+  "kind": "idf-component",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-dl.git",
+  "version": "3.3.15"
+ },
+ {
+  "component": "espressif/esp-sr",
+  "evidence": "registry record license=Custom; licence text license.txt -> LicenseRef-Espressif-MIT",
+  "kind": "idf-component",
+  "licence": "LicenseRef-Espressif-MIT",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-sr.git",
+  "version": "2.6.1"
+ },
+ {
+  "component": "espressif/esp_codec_dev",
+  "evidence": "registry record license=Custom; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-adf.git",
+  "version": "1.5.11"
+ },
+ {
+  "component": "espressif/esp_lcd_st77916",
+  "evidence": "registry record license=Apache-2.0; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-iot-solution.git",
+  "version": "2.0.2"
+ },
+ {
+  "component": "espressif/esp_lcd_touch",
+  "evidence": "registry record license=Apache-2.0; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-bsp.git",
+  "version": "1.2.1"
+ },
+ {
+  "component": "espressif/esp_lcd_touch_cst816s",
+  "evidence": "registry record license=Custom; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-bsp.git",
+  "version": "1.1.2"
+ },
+ {
+  "component": "espressif/esp_lv_decoder",
+  "evidence": "registry record license=Custom; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-iot-solution.git",
+  "version": "0.5.1"
+ },
+ {
+  "component": "espressif/esp_lv_fs",
+  "evidence": "registry record license=Apache-2.0; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-iot-solution.git",
+  "version": "1.0.1"
+ },
+ {
+  "component": "espressif/esp_lvgl_adapter",
+  "evidence": "registry record license=Custom; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-iot-solution.git",
+  "version": "0.6.4"
+ },
+ {
+  "component": "espressif/esp_mmap_assets",
+  "evidence": "registry record license=Custom; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-iot-solution.git",
+  "version": "2.0.1"
+ },
+ {
+  "component": "espressif/esp_new_jpeg",
+  "evidence": "registry record license=Custom; licence text license.txt -> LicenseRef-Espressif-MIT",
+  "kind": "idf-component",
+  "licence": "LicenseRef-Espressif-MIT",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-adf-libs.git",
+  "version": "1.0.2"
+ },
+ {
+  "component": "espressif/esp_websocket_client",
+  "evidence": "registry record license=Apache-2.0; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-protocols.git",
+  "version": "1.2.3"
+ },
+ {
+  "component": "espressif/freetype",
+  "evidence": "registry record license=Custom; licence text license.txt -> FTL OR GPL-2.0-only",
+  "kind": "idf-component",
+  "licence": "FTL OR GPL-2.0-only",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/idf-extra-components.git",
+  "version": "2.15.0"
+ },
+ {
+  "component": "espressif/knob",
+  "evidence": "registry record license=Custom; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-iot-solution.git",
+  "version": "1.1.0"
+ },
+ {
+  "component": "espressif/led_strip",
+  "evidence": "registry record license=Apache-2.0; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/idf-extra-components.git",
+  "version": "3.0.3"
+ },
+ {
+  "component": "espressif/libpng",
+  "evidence": "registry record license=Custom; licence text license.txt -> libpng-2.0",
+  "kind": "idf-component",
+  "licence": "libpng-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/idf-extra-components.git",
+  "version": "1.6.59~1"
+ },
+ {
+  "component": "espressif/mqtt",
+  "evidence": "registry record license=Apache-2.0; licence text license.txt -> Apache-2.0",
+  "kind": "idf-component",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/esp-mqtt.git",
+  "version": "1.1.0"
+ },
+ {
+  "component": "espressif/qoi",
+  "evidence": "registry record license=Custom; licence text license.txt -> MIT",
+  "kind": "idf-component",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/idf-extra-components.git",
+  "version": "0.20260529.0"
+ },
+ {
+  "component": "espressif/zlib",
+  "evidence": "registry record license=Custom; licence text license.txt -> Zlib",
+  "kind": "idf-component",
+  "licence": "Zlib",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/espressif/idf-extra-components.git",
+  "version": "1.4.0"
+ },
+ {
+  "component": "lvgl/lvgl",
+  "evidence": "registry record license=Custom; licence text license.txt -> MIT",
+  "kind": "idf-component",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (resolved by the IDF component manager at build time)",
+  "source": "git://github.com/lvgl/lvgl.git",
+  "version": "9.5.0"
+ },
+ {
+  "component": "@babel/code-frame",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/compat-data",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/core",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/generator",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.8"
+ },
+ {
+  "component": "@babel/helper-annotate-as-pure",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/helper-compilation-targets",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/helper-globals",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/helper-module-imports",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/helper-module-transforms",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/helper-plugin-utils",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/helper-string-parser",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/helper-validator-identifier",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/helper-validator-option",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/helpers",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/parser",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.8"
+ },
+ {
+  "component": "@babel/plugin-syntax-jsx",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/plugin-transform-react-jsx",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/plugin-transform-react-jsx-development",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/runtime",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@babel/runtime/v/7.29.7",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/template",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.7"
+ },
+ {
+  "component": "@babel/traverse",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.8"
+ },
+ {
+  "component": "@babel/types",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/babel/babel.git",
+  "version": "7.29.8"
+ },
+ {
+  "component": "@bridgething/catalog",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/JoeyEamigh/bridgething.git",
+  "version": "0.12.1"
+ },
+ {
+  "component": "@bridgething/client",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/JoeyEamigh/bridgething.git",
+  "version": "0.12.1"
+ },
+ {
+  "component": "@bridgething/extension",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@bridgething/extension/v/0.12.1",
+  "version": "0.12.1"
+ },
+ {
+  "component": "@bridgething/lib",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/JoeyEamigh/bridgething.git",
+  "version": "0.12.1"
+ },
+ {
+  "component": "@bridgething/source",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/JoeyEamigh/bridgething.git",
+  "version": "0.12.1"
+ },
+ {
+  "component": "@deno/darwin-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@deno/darwin-arm64/v/2.9.6",
+  "version": "2.9.6"
+ },
+ {
+  "component": "@deno/darwin-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@deno/darwin-x64/v/2.9.6",
+  "version": "2.9.6"
+ },
+ {
+  "component": "@deno/linux-arm64-glibc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@deno/linux-arm64-glibc/v/2.9.6",
+  "version": "2.9.6"
+ },
+ {
+  "component": "@deno/linux-x64-glibc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@deno/linux-x64-glibc/v/2.9.6",
+  "version": "2.9.6"
+ },
+ {
+  "component": "@deno/win32-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@deno/win32-arm64/v/2.9.6",
+  "version": "2.9.6"
+ },
+ {
+  "component": "@deno/win32-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@deno/win32-x64/v/2.9.6",
+  "version": "2.9.6"
+ },
+ {
+  "component": "@emnapi/core",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@emnapi/core/v/1.11.3",
+  "version": "1.11.3"
+ },
+ {
+  "component": "@emnapi/runtime",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@emnapi/runtime/v/1.11.3",
+  "version": "1.11.3"
+ },
+ {
+  "component": "@emnapi/wasi-threads",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@emnapi/wasi-threads/v/1.2.3",
+  "version": "1.2.3"
+ },
+ {
+  "component": "@esbuild/aix-ppc64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/aix-ppc64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/android-arm",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/android-arm/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/android-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/android-arm64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/android-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/android-x64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/darwin-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/darwin-arm64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/darwin-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/darwin-x64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/freebsd-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/freebsd-arm64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/freebsd-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/freebsd-x64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/linux-arm",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/linux-arm/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/linux-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/linux-arm64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/linux-ia32",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/linux-ia32/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/linux-loong64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/linux-loong64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/linux-mips64el",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/linux-mips64el/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/linux-ppc64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/linux-ppc64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/linux-riscv64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/linux-riscv64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/linux-s390x",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/linux-s390x/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/linux-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/linux-x64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/netbsd-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/netbsd-arm64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/netbsd-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/netbsd-x64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/openbsd-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/openbsd-arm64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/openbsd-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/openbsd-x64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/openharmony-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/openharmony-arm64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/sunos-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/sunos-x64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/win32-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/win32-arm64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/win32-ia32",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/win32-ia32/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@esbuild/win32-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@esbuild/win32-x64/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "@jridgewell/gen-mapping",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/jridgewell/sourcemaps.git",
+  "version": "0.3.13"
+ },
+ {
+  "component": "@jridgewell/remapping",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/jridgewell/sourcemaps.git",
+  "version": "2.3.5"
+ },
+ {
+  "component": "@jridgewell/resolve-uri",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/jridgewell/resolve-uri",
+  "version": "3.1.2"
+ },
+ {
+  "component": "@jridgewell/sourcemap-codec",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/jridgewell/sourcemaps.git",
+  "version": "1.6.0"
+ },
+ {
+  "component": "@jridgewell/trace-mapping",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/jridgewell/sourcemaps.git",
+  "version": "0.3.31"
+ },
+ {
+  "component": "@msgpack/msgpack",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/msgpack/msgpack-javascript.git",
+  "version": "3.1.3"
+ },
+ {
+  "component": "@napi-rs/wasm-runtime",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@napi-rs/wasm-runtime/v/1.2.4",
+  "version": "1.2.4"
+ },
+ {
+  "component": "@oxc-project/types",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/oxc-project/oxc.git",
+  "version": "0.149.0"
+ },
+ {
+  "component": "@preact/preset-vite",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/preactjs/preset-vite.git",
+  "version": "2.10.6"
+ },
+ {
+  "component": "@prefresh/babel-plugin",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/preactjs/prefresh.git",
+  "version": "0.5.3"
+ },
+ {
+  "component": "@prefresh/core",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/preactjs/prefresh.git",
+  "version": "1.5.11"
+ },
+ {
+  "component": "@prefresh/utils",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/preactjs/prefresh.git",
+  "version": "1.2.1"
+ },
+ {
+  "component": "@prefresh/vite",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/preactjs/prefresh.git",
+  "version": "2.4.12"
+ },
+ {
+  "component": "@rolldown/binding-android-arm-eabi",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-android-arm-eabi/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-android-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-android-arm64/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-darwin-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-darwin-arm64/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-darwin-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-darwin-x64/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-freebsd-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-freebsd-x64/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-linux-arm-gnueabihf",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-linux-arm-gnueabihf/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-linux-arm64-gnu",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-linux-arm64-gnu/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-linux-arm64-musl",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-linux-arm64-musl/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-linux-ppc64-gnu",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-linux-ppc64-gnu/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-linux-s390x-gnu",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-linux-s390x-gnu/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-linux-x64-gnu",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/rolldown/rolldown.git",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-linux-x64-musl",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/rolldown/rolldown.git",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-openharmony-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-openharmony-arm64/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-win32-arm64-msvc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-win32-arm64-msvc/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/binding-win32-x64-msvc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@rolldown/binding-win32-x64-msvc/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "@rolldown/pluginutils",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/rolldown/plugins.git",
+  "version": "1.0.1"
+ },
+ {
+  "component": "@rollup/pluginutils",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "rollup/plugins",
+  "version": "4.2.1"
+ },
+ {
+  "component": "@rollup/pluginutils",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "rollup/plugins",
+  "version": "5.4.0"
+ },
+ {
+  "component": "@tailwindcss/node",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/tailwindlabs/tailwindcss.git",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/tailwindlabs/tailwindcss.git",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-android-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-android-arm64/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-darwin-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-darwin-arm64/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-darwin-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-darwin-x64/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-freebsd-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-freebsd-x64/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-linux-arm-gnueabihf",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-linux-arm-gnueabihf/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-linux-arm64-gnu",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-linux-arm64-gnu/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-linux-arm64-musl",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-linux-arm64-musl/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-linux-x64-gnu",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/tailwindlabs/tailwindcss.git",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-linux-x64-musl",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/tailwindlabs/tailwindcss.git",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-wasm32-wasi",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-wasm32-wasi/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-win32-arm64-msvc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-win32-arm64-msvc/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/oxide-win32-x64-msvc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tailwindcss/oxide-win32-x64-msvc/v/4.3.3",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tailwindcss/vite",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/tailwindlabs/tailwindcss.git",
+  "version": "4.3.3"
+ },
+ {
+  "component": "@tybys/wasm-util",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@tybys/wasm-util/v/0.10.3",
+  "version": "0.10.3"
+ },
+ {
+  "component": "@types/estree",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+  "version": "1.0.9"
+ },
+ {
+  "component": "@types/node",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+  "version": "22.20.2"
+ },
+ {
+  "component": "@types/node",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+  "version": "26.5.1"
+ },
+ {
+  "component": "@types/react",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+  "version": "19.3.0"
+ },
+ {
+  "component": "@types/react-dom",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+  "version": "19.3.0"
+ },
+ {
+  "component": "@types/readable-stream",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@types/readable-stream/v/4.0.24",
+  "version": "4.0.24"
+ },
+ {
+  "component": "@types/ws",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/@types/ws/v/8.18.1",
+  "version": "8.18.1"
+ },
+ {
+  "component": "@vitejs/plugin-react",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/vitejs/vite-plugin-react.git",
+  "version": "6.1.1"
+ },
+ {
+  "component": "abort-controller",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/abort-controller/v/3.0.0",
+  "version": "3.0.0"
+ },
+ {
+  "component": "babel-plugin-transform-hook-names",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/preactjs/babel-plugin-transform-hook-names.git",
+  "version": "1.0.2"
+ },
+ {
+  "component": "base64-js",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/base64-js/v/1.5.1",
+  "version": "1.5.1"
+ },
+ {
+  "component": "baseline-browser-mapping",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/web-platform-dx/baseline-browser-mapping.git",
+  "version": "2.11.23"
+ },
+ {
+  "component": "bl",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/bl/v/6.1.6",
+  "version": "6.1.6"
+ },
+ {
+  "component": "boolbase",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/fb55/boolbase",
+  "version": "1.0.0"
+ },
+ {
+  "component": "braces",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "micromatch/braces",
+  "version": "3.0.3"
+ },
+ {
+  "component": "broker-factory",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/broker-factory/v/3.1.15",
+  "version": "3.1.15"
+ },
+ {
+  "component": "browserslist",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "browserslist/browserslist",
+  "version": "4.28.9"
+ },
+ {
+  "component": "buffer",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/buffer/v/6.0.3",
+  "version": "6.0.3"
+ },
+ {
+  "component": "buffer-from",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/buffer-from/v/1.1.2",
+  "version": "1.1.2"
+ },
+ {
+  "component": "bun-types",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/oven-sh/bun",
+  "version": "1.4.2"
+ },
+ {
+  "component": "caniuse-lite",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "CC-BY-4.0",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "browserslist/caniuse-lite",
+  "version": "1.0.30001810"
+ },
+ {
+  "component": "commist",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/commist/v/3.2.0",
+  "version": "3.2.0"
+ },
+ {
+  "component": "concat-stream",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/concat-stream/v/2.0.0",
+  "version": "2.0.0"
+ },
+ {
+  "component": "convert-source-map",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/thlorenz/convert-source-map.git",
+  "version": "2.0.0"
+ },
+ {
+  "component": "css-select",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "BSD-2-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/fb55/css-select.git",
+  "version": "5.2.2"
+ },
+ {
+  "component": "css-what",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "BSD-2-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/fb55/css-what",
+  "version": "6.2.2"
+ },
+ {
+  "component": "csstype",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/frenic/csstype",
+  "version": "3.2.3"
+ },
+ {
+  "component": "debug",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/debug-js/debug.git",
+  "version": "4.4.3"
+ },
+ {
+  "component": "deno",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/deno/v/2.9.6",
+  "version": "2.9.6"
+ },
+ {
+  "component": "detect-libc",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/lovell/detect-libc.git",
+  "version": "2.1.2"
+ },
+ {
+  "component": "dom-serializer",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/cheeriojs/dom-serializer.git",
+  "version": "2.0.0"
+ },
+ {
+  "component": "domelementtype",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "BSD-2-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/fb55/domelementtype.git",
+  "version": "2.3.0"
+ },
+ {
+  "component": "domhandler",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "BSD-2-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/fb55/domhandler.git",
+  "version": "5.0.3"
+ },
+ {
+  "component": "domutils",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "BSD-2-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/fb55/domutils.git",
+  "version": "3.2.2"
+ },
+ {
+  "component": "electron-to-chromium",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/Kilian/electron-to-chromium.git",
+  "version": "1.5.427"
+ },
+ {
+  "component": "enhanced-resolve",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/webpack/enhanced-resolve.git",
+  "version": "5.25.0"
+ },
+ {
+  "component": "entities",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "BSD-2-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/fb55/entities.git",
+  "version": "4.5.0"
+ },
+ {
+  "component": "esbuild",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/esbuild/v/0.28.2",
+  "version": "0.28.2"
+ },
+ {
+  "component": "escalade",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "lukeed/escalade",
+  "version": "3.2.0"
+ },
+ {
+  "component": "estree-walker",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/Rich-Harris/estree-walker",
+  "version": "2.0.2"
+ },
+ {
+  "component": "event-target-shim",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/event-target-shim/v/5.0.1",
+  "version": "5.0.1"
+ },
+ {
+  "component": "events",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/events/v/3.3.0",
+  "version": "3.3.0"
+ },
+ {
+  "component": "fast-unique-numbers",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/fast-unique-numbers/v/9.0.27",
+  "version": "9.0.27"
+ },
+ {
+  "component": "fdir",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/thecodrr/fdir.git",
+  "version": "6.5.0"
+ },
+ {
+  "component": "fflate",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/101arrowz/fflate",
+  "version": "0.8.3"
+ },
+ {
+  "component": "fill-range",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "jonschlinkert/fill-range",
+  "version": "7.1.1"
+ },
+ {
+  "component": "fsevents",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/fsevents/v/2.3.3",
+  "version": "2.3.3"
+ },
+ {
+  "component": "gensync",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/loganfsmyth/gensync.git",
+  "version": "1.0.0-beta.2"
+ },
+ {
+  "component": "graceful-fs",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/isaacs/node-graceful-fs",
+  "version": "4.2.11"
+ },
+ {
+  "component": "he",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/mathiasbynens/he.git",
+  "version": "1.2.0"
+ },
+ {
+  "component": "help-me",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/help-me/v/5.0.0",
+  "version": "5.0.0"
+ },
+ {
+  "component": "ieee754",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "BSD-3-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/ieee754/v/1.2.1",
+  "version": "1.2.1"
+ },
+ {
+  "component": "inherits",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/inherits/v/2.0.4",
+  "version": "2.0.4"
+ },
+ {
+  "component": "ip-address",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/ip-address/v/10.7.0",
+  "version": "10.7.0"
+ },
+ {
+  "component": "is-number",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "jonschlinkert/is-number",
+  "version": "7.0.0"
+ },
+ {
+  "component": "jiti",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "unjs/jiti",
+  "version": "2.7.0"
+ },
+ {
+  "component": "js-sdsl",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/js-sdsl/v/4.3.0",
+  "version": "4.3.0"
+ },
+ {
+  "component": "js-tokens",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "lydell/js-tokens",
+  "version": "4.0.0"
+ },
+ {
+  "component": "jsesc",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/mathiasbynens/jsesc.git",
+  "version": "3.1.0"
+ },
+ {
+  "component": "json5",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/json5/json5.git",
+  "version": "2.2.3"
+ },
+ {
+  "component": "kolorist",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/marvinhagemeister/kolorist.git",
+  "version": "1.8.0"
+ },
+ {
+  "component": "lightningcss",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/parcel-bundler/lightningcss.git",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/parcel-bundler/lightningcss.git",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-android-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-android-arm64/v/1.32.0",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-android-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-android-arm64/v/1.33.0",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-darwin-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-darwin-arm64/v/1.32.0",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-darwin-arm64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-darwin-arm64/v/1.33.0",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-darwin-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-darwin-x64/v/1.32.0",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-darwin-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-darwin-x64/v/1.33.0",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-freebsd-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-freebsd-x64/v/1.32.0",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-freebsd-x64",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-freebsd-x64/v/1.33.0",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-linux-arm-gnueabihf",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-linux-arm-gnueabihf/v/1.32.0",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-linux-arm-gnueabihf",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-linux-arm-gnueabihf/v/1.33.0",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-linux-arm64-gnu",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-linux-arm64-gnu/v/1.32.0",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-linux-arm64-gnu",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-linux-arm64-gnu/v/1.33.0",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-linux-arm64-musl",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-linux-arm64-musl/v/1.32.0",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-linux-arm64-musl",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-linux-arm64-musl/v/1.33.0",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-linux-x64-gnu",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/parcel-bundler/lightningcss.git",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-linux-x64-gnu",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/parcel-bundler/lightningcss.git",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-linux-x64-musl",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/parcel-bundler/lightningcss.git",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-linux-x64-musl",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/parcel-bundler/lightningcss.git",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-win32-arm64-msvc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-win32-arm64-msvc/v/1.32.0",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-win32-arm64-msvc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-win32-arm64-msvc/v/1.33.0",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lightningcss-win32-x64-msvc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-win32-x64-msvc/v/1.32.0",
+  "version": "1.32.0"
+ },
+ {
+  "component": "lightningcss-win32-x64-msvc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MPL-2.0",
+  "notes": "optional/platform",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lightningcss-win32-x64-msvc/v/1.33.0",
+  "version": "1.33.0"
+ },
+ {
+  "component": "lru-cache",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/lru-cache/v/10.4.3",
+  "version": "10.4.3"
+ },
+ {
+  "component": "lru-cache",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/isaacs/node-lru-cache.git",
+  "version": "5.1.1"
+ },
+ {
+  "component": "magic-string",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/Rich-Harris/magic-string.git",
+  "version": "0.30.21"
+ },
+ {
+  "component": "micromatch",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "micromatch/micromatch",
+  "version": "4.0.8"
+ },
+ {
+  "component": "minimist",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/minimist/v/1.2.8",
+  "version": "1.2.8"
+ },
+ {
+  "component": "mqtt",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/mqtt/v/5.15.2",
+  "version": "5.15.2"
+ },
+ {
+  "component": "mqtt-packet",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/mqtt-packet/v/9.0.2",
+  "version": "9.0.2"
+ },
+ {
+  "component": "ms",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "vercel/ms",
+  "version": "2.1.3"
+ },
+ {
+  "component": "nanoid",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "ai/nanoid",
+  "version": "3.3.19"
+ },
+ {
+  "component": "node-html-parser",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/taoqf/node-fast-html-parser.git",
+  "version": "6.1.13"
+ },
+ {
+  "component": "node-releases",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/chicoxyzzy/node-releases.git",
+  "version": "2.0.55"
+ },
+ {
+  "component": "nth-check",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "BSD-2-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/fb55/nth-check",
+  "version": "2.1.1"
+ },
+ {
+  "component": "number-allocator",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/number-allocator/v/1.0.14",
+  "version": "1.0.14"
+ },
+ {
+  "component": "picocolors",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "alexeyraspopov/picocolors",
+  "version": "1.1.1"
+ },
+ {
+  "component": "picomatch",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "micromatch/picomatch",
+  "version": "2.3.2"
+ },
+ {
+  "component": "picomatch",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "micromatch/picomatch",
+  "version": "4.0.7"
+ },
+ {
+  "component": "postcss",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "postcss/postcss",
+  "version": "8.5.28"
+ },
+ {
+  "component": "preact",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "preactjs/preact",
+  "version": "10.29.8"
+ },
+ {
+  "component": "prettier",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "prettier/prettier",
+  "version": "3.9.6"
+ },
+ {
+  "component": "process",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/process/v/0.11.10",
+  "version": "0.11.10"
+ },
+ {
+  "component": "process-nextick-args",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/process-nextick-args/v/2.0.1",
+  "version": "2.0.1"
+ },
+ {
+  "component": "react",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/react/react.git",
+  "version": "19.3.0"
+ },
+ {
+  "component": "react-dom",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/react/react.git",
+  "version": "19.3.0"
+ },
+ {
+  "component": "readable-stream",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/readable-stream/v/3.6.2",
+  "version": "3.6.2"
+ },
+ {
+  "component": "readable-stream",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/readable-stream/v/4.7.0",
+  "version": "4.7.0"
+ },
+ {
+  "component": "rfdc",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/rfdc/v/1.4.1",
+  "version": "1.4.1"
+ },
+ {
+  "component": "rolldown",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/rolldown/rolldown.git",
+  "version": "1.2.8"
+ },
+ {
+  "component": "safe-buffer",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/safe-buffer/v/5.2.1",
+  "version": "5.2.1"
+ },
+ {
+  "component": "scheduler",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/react/react.git",
+  "version": "0.28.0"
+ },
+ {
+  "component": "semver",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/npm/node-semver.git",
+  "version": "6.3.1"
+ },
+ {
+  "component": "simple-code-frame",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/marvinhagemeister/simple-code-frame.git",
+  "version": "1.3.0"
+ },
+ {
+  "component": "smart-buffer",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/smart-buffer/v/4.2.0",
+  "version": "4.2.0"
+ },
+ {
+  "component": "socks",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/socks/v/2.8.10",
+  "version": "2.8.10"
+ },
+ {
+  "component": "source-map",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "BSD-3-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "http://github.com/mozilla/source-map.git",
+  "version": "0.7.6"
+ },
+ {
+  "component": "source-map-js",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "BSD-3-Clause",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "7rulnik/source-map-js",
+  "version": "1.2.1"
+ },
+ {
+  "component": "split2",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/split2/v/4.2.0",
+  "version": "4.2.0"
+ },
+ {
+  "component": "stack-trace",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git://github.com/felixge/node-stack-trace.git",
+  "version": "1.0.0"
+ },
+ {
+  "component": "string_decoder",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/string_decoder/v/1.3.0",
+  "version": "1.3.0"
+ },
+ {
+  "component": "tailwindcss",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/tailwindlabs/tailwindcss.git",
+  "version": "4.3.3"
+ },
+ {
+  "component": "tapable",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "http://github.com/webpack/tapable.git",
+  "version": "2.3.3"
+ },
+ {
+  "component": "tinyglobby",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/SuperchupuDev/tinyglobby.git",
+  "version": "0.2.17"
+ },
+ {
+  "component": "to-regex-range",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "micromatch/to-regex-range",
+  "version": "5.0.1"
+ },
+ {
+  "component": "tslib",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "0BSD",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/tslib/v/2.8.1",
+  "version": "2.8.1"
+ },
+ {
+  "component": "typedarray",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/typedarray/v/0.0.6",
+  "version": "0.0.6"
+ },
+ {
+  "component": "typescript",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/microsoft/TypeScript.git",
+  "version": "6.0.3"
+ },
+ {
+  "component": "undici-types",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/nodejs/undici.git",
+  "version": "6.21.0"
+ },
+ {
+  "component": "undici-types",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/nodejs/undici.git",
+  "version": "8.9.0"
+ },
+ {
+  "component": "update-browserslist-db",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "browserslist/update-db",
+  "version": "1.3.3"
+ },
+ {
+  "component": "util-deprecate",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/util-deprecate/v/1.0.2",
+  "version": "1.0.2"
+ },
+ {
+  "component": "uuid",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/uuidjs/uuid.git",
+  "version": "14.0.2"
+ },
+ {
+  "component": "vite",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/vitejs/vite.git",
+  "version": "8.3.0"
+ },
+ {
+  "component": "vite-plugin-singlefile",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/richardtallent/vite-plugin-singlefile",
+  "version": "2.3.3"
+ },
+ {
+  "component": "vite-prerender-plugin",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/preactjs/vite-prerender-plugin.git",
+  "version": "0.5.13"
+ },
+ {
+  "component": "worker-factory",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/worker-factory/v/7.0.50",
+  "version": "7.0.50"
+ },
+ {
+  "component": "worker-timers",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/worker-timers/v/8.0.34",
+  "version": "8.0.34"
+ },
+ {
+  "component": "worker-timers-broker",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/worker-timers-broker/v/8.0.18",
+  "version": "8.0.18"
+ },
+ {
+  "component": "worker-timers-worker",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/worker-timers-worker/v/9.0.15",
+  "version": "9.0.15"
+ },
+ {
+  "component": "ws",
+  "evidence": "npm registry version record license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://www.npmjs.com/package/ws/v/8.21.3",
+  "version": "8.21.3"
+ },
+ {
+  "component": "yallist",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "ISC",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "git+https://github.com/isaacs/yallist.git",
+  "version": "3.1.1"
+ },
+ {
+  "component": "zimmerframe",
+  "evidence": "package.json license field",
+  "kind": "npm",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at build time, not in this repo)",
+  "source": "https://github.com/sveltejs/zimmerframe",
+  "version": "1.1.5"
+ },
+ {
+  "component": "Pygments",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "BSD-2-Clause",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/Pygments/",
+  "version": "2.21.0"
+ },
+ {
+  "component": "bleak",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/bleak/",
+  "version": "3.1.0"
+ },
+ {
+  "component": "dbus-fast",
+  "evidence": "licence file (text-classified); classifier: MIT License",
+  "kind": "pypi",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/dbus-fast/",
+  "version": "5.2.0"
+ },
+ {
+  "component": "iniconfig",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/iniconfig/",
+  "version": "2.3.1"
+ },
+ {
+  "component": "numpy",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/numpy/",
+  "version": "2.5.5"
+ },
+ {
+  "component": "packaging",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "Apache-2.0 OR BSD-2-Clause",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/packaging/",
+  "version": "26.4"
+ },
+ {
+  "component": "paho-mqtt",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "EPL-2.0 OR BSD-3-Clause",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/paho-mqtt/",
+  "version": "2.2.0"
+ },
+ {
+  "component": "pillow",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "MIT-CMU",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/pillow/",
+  "version": "13.0.0"
+ },
+ {
+  "component": "pip",
+  "evidence": "licence file (text-classified); classifier: MIT License",
+  "kind": "pypi",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/pip/",
+  "version": "24.0"
+ },
+ {
+  "component": "pluggy",
+  "evidence": "licence file (text-classified); classifier: MIT License",
+  "kind": "pypi",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/pluggy/",
+  "version": "1.7.0"
+ },
+ {
+  "component": "pytest",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/pytest/",
+  "version": "9.2.0"
+ },
+ {
+  "component": "pytest-asyncio",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/pytest-asyncio/",
+  "version": "1.5.0"
+ },
+ {
+  "component": "typing_extensions",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "PSF-2.0",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/typing_extensions/",
+  "version": "4.16.0"
+ },
+ {
+  "component": "websockets",
+  "evidence": "METADATA License-Expression",
+  "kind": "pypi",
+  "licence": "BSD-3-Clause",
+  "notes": "",
+  "redistributed": "no (installed at test time, not in this repo)",
+  "source": "https://pypi.org/project/websockets/",
+  "version": "17.1"
+ },
+ {
+  "component": "jl-uboot-tool (kagaimiq upstream; the ElectronicCats fork named in the README could not be located, so its licence is not independently verified)",
+  "evidence": "LICENSE file at kagaimiq/jl-uboot-tool@main",
+  "kind": "referenced-tool",
+  "licence": "MIT",
+  "notes": "",
+  "redistributed": "no (fetched by the user)",
+  "source": "https://github.com/kagaimiq/jl-uboot-tool",
+  "version": "main"
+ },
+ {
+  "component": "facebookincubator/muse-gadget-sdk",
+  "evidence": "LICENSE file at facebookincubator/muse-gadget-sdk@1b894f551e64",
+  "kind": "source-checkout",
+  "licence": "Apache-2.0",
+  "notes": "",
+  "redistributed": "no (fetched by CI at run time)",
+  "source": "https://github.com/facebookincubator/muse-gadget-sdk",
+  "version": "1b894f551e64 (external checkout)"
+ },
+ {
+  "component": "Espressif esp-bsp esp_lvgl_port SIMD assembly lv_color_blend_to_rgb565_swapped_esp32s3.S (modified copy)",
+  "evidence": "licence text in firmware/muse-185b/lv_color_blend_to_rgb565_swapped_esp32s3.S -> Apache-2.0",
+  "kind": "vendored-code",
+  "licence": "Apache-2.0",
+  "notes": "licence read from the SPDX header in the file",
+  "redistributed": "yes: firmware/muse-185b/lv_color_blend_to_rgb565_swapped_esp32s3.S",
+  "source": "https://github.com/espressif/esp-bsp",
+  "version": "-"
+ },
+ {
+  "component": "Espressif esp-bsp esp_lvgl_port SIMD assembly lv_macro_memcpy.S (unmodified copy)",
+  "evidence": "licence text in firmware/muse-185b/lv_macro_memcpy.S -> Apache-2.0",
+  "kind": "vendored-code",
+  "licence": "Apache-2.0",
+  "notes": "licence read from the SPDX header in the file",
+  "redistributed": "yes: firmware/muse-185b/lv_macro_memcpy.S",
+  "source": "https://github.com/espressif/esp-bsp",
+  "version": "-"
+ },
+ {
+  "component": "Espressif esp-bsp esp_lvgl_port SIMD assembly lv_rgb565_blend_normal_to_rgb565_esp32s3.S (unmodified copy)",
+  "evidence": "licence text in firmware/muse-185b/lv_rgb565_blend_normal_to_rgb565_esp32s3.S -> Apache-2.0",
+  "kind": "vendored-code",
+  "licence": "Apache-2.0",
+  "notes": "licence read from the SPDX header in the file",
+  "redistributed": "yes: firmware/muse-185b/lv_rgb565_blend_normal_to_rgb565_esp32s3.S",
+  "source": "https://github.com/espressif/esp-bsp",
+  "version": "-"
+ },
+ {
+  "component": "Meta Muse Gadget SDK board overlay (derived source files)",
+  "evidence": "licence text in firmware/muse-185b/board_waveshare_s3_185b.c -> Apache-2.0",
+  "kind": "vendored-code",
+  "licence": "Apache-2.0",
+  "notes": "licence header read from the source file itself",
+  "redistributed": "yes: firmware/muse-185b/ (files carrying the Meta Platforms Apache-2.0 header)",
+  "source": "https://github.com/facebookincubator/muse-gadget-sdk",
+  "version": "-"
+ },
+ {
+  "component": "Waveshare ST77916 panel init tables (copied verbatim)",
+  "evidence": "licence text in firmware/muse-185b/LICENSE.waveshare -> Apache-2.0",
+  "kind": "vendored-code",
+  "licence": "Apache-2.0",
+  "notes": "licence file shipped as firmware/muse-185b/LICENSE.waveshare",
+  "redistributed": "yes: firmware/muse-185b/st77916_init_185b.h",
+  "source": "https://github.com/waveshareteam",
+  "version": "-"
+ }
+]

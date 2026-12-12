@@ -1,0 +1,2 @@
+# Bench-only fragment (T-5800): append after the board defaults.
+CONFIG_MUSE_SSEED_DEBUG_TAP=y

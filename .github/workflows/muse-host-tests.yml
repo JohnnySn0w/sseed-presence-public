@@ -1,0 +1,41 @@
+name: Muse host regressions
+
+on:
+  push:
+  pull_request:
+    paths:
+      - 'firmware/muse-185b/**'
+      - 'tools/esp32/mote_*.py'
+      - 'tools/esp32/test_mote_*.py'
+      - '.github/workflows/muse-host-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build and run every Muse host regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t tests < <(find firmware/muse-185b -maxdepth 1 -type f -name 'test_*.c' -print | sort)
+          if (( ${#tests[@]} == 0 )); then
+            echo 'No Muse host regressions found' >&2
+            exit 1
+          fi
+          mkdir -p scratch/muse-host-tests
+          for source in "${tests[@]}"; do
+            name="$(basename "${source}" .c)"
+            cc -std=c11 -Wall -Wextra -Werror -I firmware/muse-185b \
+              "${source}" -o "scratch/muse-host-tests/${name}" -lm
+            "scratch/muse-host-tests/${name}"
+          done
+      - name: Mote attach guard (T-7114, offline, fake serial)
+        shell: bash
+        run: python3 tools/esp32/test_mote_attach_guard.py -v

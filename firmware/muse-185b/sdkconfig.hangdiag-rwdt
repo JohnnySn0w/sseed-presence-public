@@ -1,0 +1,7 @@
+# T-5856 bisect overlay, applied after sdkconfig.hangdiag: keep the RTC
+# watchdog (board code needs CONFIG_ESP_TASK_WDT_EN) and the core dump, but
+# start neither the task nor the interrupt watchdog, so no periodic CPU
+# interrupt keeps the chip awake. A hang then resets via the RTC watchdog
+# (reset_reason 7) instead of hanging forever. Bench only.
+CONFIG_ESP_INT_WDT=n
+CONFIG_ESP_TASK_WDT_INIT=n

@@ -1,0 +1,22 @@
+{
+  "id": "01a0999a-a687-766b-9741-2bea10b6280e",
+  "name": "SSEED Presence",
+  "version": "0.5.1",
+  "description": "Ambient SSEED status display driven by a WebSocket feed.",
+  "settings": "settings.html",
+  "config": [
+    {
+      "type": "string",
+      "data": {
+        "key": "feed_url",
+        "label": "Presence feed WebSocket URL (ws:// or wss://, blank for demo mode)",
+        "pattern": "^(wss?://.+)?$"
+      }
+    }
+  ],
+  "permissions": [],
+  "art": {
+    "heroPx": 248,
+    "thumbPx": 96
+  }
+}

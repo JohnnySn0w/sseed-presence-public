@@ -1,0 +1,129 @@
+name: ESP32 firmware builds
+on:
+  push:
+  pull_request:
+    paths: ['firmware/esp32-p0/**', 'firmware/muse-185b/**', 'tools/esp32/**', '.github/workflows/esp32-p0.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Reclaim runner disk for P0 build
+        shell: bash
+        run: |
+          set -euo pipefail
+          root_free_kib_before="$(df --output=avail -k / | awk 'NR == 2 { print $1 }')"
+          if ! [[ "$root_free_kib_before" =~ ^[0-9]+$ ]]; then
+            echo "invalid root free KiB before: $root_free_kib_before" >&2
+            exit 1
+          fi
+          printf 'root-free-kib-before=%s\n' "$root_free_kib_before"
+
+          cleanup_targets=(
+            /usr/local/lib/android
+            /opt/ghc
+          )
+          for target in "${cleanup_targets[@]}"; do
+            if [[ -e "$target" ]]; then
+              sudo du -sh -- "$target"
+              sudo rm -rf --one-file-system --preserve-root=all -- "$target"
+            fi
+          done
+
+          root_free_kib_after="$(df --output=avail -k / | awk 'NR == 2 { print $1 }')"
+          if ! [[ "$root_free_kib_after" =~ ^[0-9]+$ ]]; then
+            echo "invalid root free KiB after: $root_free_kib_after" >&2
+            exit 1
+          fi
+          root_free_kib_reclaimed=$((root_free_kib_after - root_free_kib_before))
+          if (( root_free_kib_reclaimed < 0 )); then
+            echo "root free KiB reclaimed is negative: $root_free_kib_reclaimed" >&2
+            exit 1
+          fi
+          if ! [[ "$root_free_kib_reclaimed" =~ ^[0-9]+$ ]]; then
+            echo "invalid root free KiB reclaimed: $root_free_kib_reclaimed" >&2
+            exit 1
+          fi
+          printf 'root-free-kib-after=%s\n' "$root_free_kib_after"
+          printf 'root-free-kib-reclaimed=%s\n' "$root_free_kib_reclaimed"
+      - name: Build and package with pinned ESP-IDF
+        shell: pwsh
+        run: ./tools/esp32/build.ps1 build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: esp32-p0-${{ github.sha }}
+          path: scratch/esp-build/packages/p0/
+          if-no-files-found: error
+  muse-185b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: facebookincubator/muse-gadget-sdk
+          ref: 1b894f551e64416e2844452ec6056ec56d6a10f1
+          path: scratch/muse-sdk
+          persist-credentials: false
+      - name: Validate Muse CI disk contract
+        shell: bash
+        run: python3 tools/esp32/test_muse_ci_disk_contract.py -v
+      - name: Reclaim runner disk for Muse build
+        shell: bash
+        run: |
+          set -euo pipefail
+          root_free_kib_before="$(df --output=avail -k / | awk 'NR == 2 { print $1 }')"
+          if ! [[ "$root_free_kib_before" =~ ^[0-9]+$ ]]; then
+            echo "invalid root free KiB before: $root_free_kib_before" >&2
+            exit 1
+          fi
+          printf 'root-free-kib-before=%s\n' "$root_free_kib_before"
+
+          cleanup_targets=(
+            /usr/local/lib/android
+            /opt/ghc
+          )
+          for target in "${cleanup_targets[@]}"; do
+            if [[ -e "$target" ]]; then
+              sudo du -sh -- "$target"
+              sudo rm -rf --one-file-system --preserve-root=all -- "$target"
+            fi
+          done
+
+          root_free_kib_after="$(df --output=avail -k / | awk 'NR == 2 { print $1 }')"
+          if ! [[ "$root_free_kib_after" =~ ^[0-9]+$ ]]; then
+            echo "invalid root free KiB after: $root_free_kib_after" >&2
+            exit 1
+          fi
+          root_free_kib_reclaimed=$((root_free_kib_after - root_free_kib_before))
+          if (( root_free_kib_reclaimed < 0 )); then
+            echo "root free KiB reclaimed is negative: $root_free_kib_reclaimed" >&2
+            exit 1
+          fi
+          if ! [[ "$root_free_kib_reclaimed" =~ ^[0-9]+$ ]]; then
+            echo "invalid root free KiB reclaimed: $root_free_kib_reclaimed" >&2
+            exit 1
+          fi
+          printf 'root-free-kib-after=%s\n' "$root_free_kib_after"
+          printf 'root-free-kib-reclaimed=%s\n' "$root_free_kib_reclaimed"
+      - name: Build dedicated B overlay without service credentials
+        shell: pwsh
+        run: ./tools/esp32/build-muse.ps1 -MusePath ./scratch/muse-sdk
+      - name: Upload the resolved component lock (refresh after a T-7683 drift failure)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: muse-185b-lock-${{ github.sha }}
+          path: scratch/esp-build/muse-185b/build/dependencies.lock
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: muse-185b-${{ github.sha }}
+          path: scratch/esp-build/muse-185b/package/
+          if-no-files-found: error

@@ -1,0 +1,6 @@
+# Isolated pip --target install of e87 (machine-specific, large); do not commit.
+e87lib/
+# Local command output scratch.
+*.txt
+*.err
+__pycache__/

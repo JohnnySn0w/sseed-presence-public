@@ -1,0 +1,22 @@
+{
+  "id": "01a0a0e9-34c0-7252-8ed1-85fe50a002fc",
+  "name": "mic-publisher",
+  "version": "0.2.3",
+  "description": "Live Echo VAD + partial transcript display for the Car Thing kiosk.",
+  "settings": "settings.html",
+  "config": [
+    {
+      "type": "string",
+      "data": {
+        "key": "feed_url",
+        "label": "echo-tap-bridge WebSocket URL",
+        "pattern": "^wss?://\\S+$"
+      }
+    }
+  ],
+  "permissions": [],
+  "art": {
+    "heroPx": 248,
+    "thumbPx": 96
+  }
+}

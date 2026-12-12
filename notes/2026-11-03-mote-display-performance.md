@@ -1,0 +1,23 @@
+# Mote display performance and swipe tearing (2026-11-03)
+
+Measured on the Mote (Waveshare 1.85B, ST77916 360x360 over 4-bit QSPI) with the `>fps` probe in sseed-presence 97f6655 (gated 6251fc4e), after the operator asked for the max refresh rate and reported tearing on left/right swipes.
+
+The panel scans at 60.3 Hz (TE period 16.57 ms, 0.70 ms blanking). The QSPI link measured about 80-98 us per KB, so a full 260 KB frame takes about 24 ms on the wire, well below the panel rate. Rendering is the limit: a full-screen LVGL redraw (`>fps.stress`) takes about 50 ms, so the ceiling is 16-17 fps with TE sync on and 17-18 fps with it off.
+
+In normal use (the operator's run, TE on): the face screen at rest redraws small areas at about 23 fps for about 8 ms each; the settings page at rest redraws nothing; scrolling the settings menu runs 22-26 fps at about 33 ms a frame; a left/right swipe runs about 12-16 fps on average (dips to 3-6) at 35-55 ms a full-screen frame; the Muse tap animation runs 13-26 fps. With TE off, a swipe peaked at 27-29 fps, against 26 with it on, because the TE logic holds some bands for the scan (about 7-8% of bands held, about 1% still met the scan).
+
+The operator saw no visible difference between TE on and off. The swipe tearing comes from the band pipeline: LVGL renders each frame into five 72-line bands and each band goes out as it is drawn, so one 50 ms frame spans about three panel refreshes and a refresh can show part old, part new. TE sync cannot remove that. The fix is to animate swipes from cached page snapshots (an image move instead of a widget re-render) and to send whole frames from a PSRAM frame buffer starting at TE (about 2 x 260 KB PSRAM; 2.2 MB free). TE scan avoidance (`muse_lcd_bands_set_te` on GPIO18, the panel init already sends TEON) is now on by default; `>te=off` disables it.
+
+Swipe direction: upstream Muse has two tiles (face at column 0 with LV_DIR_RIGHT, settings at column 1 with LV_DIR_LEFT) and no wraparound, so each page swipes only toward the other; an incomplete swipe snaps back.
+
+## SIMD and band-height experiments (T-6114, same day)
+
+Instrumented every LVGL 9.5 RGB565_SWAPPED blend hook (sseed-presence ee7a2c7, dbb326f). On a full-screen stress redraw the blended pixels split 66% opaque fill (essentially the background each frame), 19% opaque RGB565 image (non-swapped source, so not a plain copy), 15% masked fill (anti-aliased edges, the round mask, text; about 50 px per call). The LVGL draw buffers are in PSRAM, so fills are bound by memory bandwidth. A profiler over LVGL's draw markers (which itself costs about 25% while on) put blending at about 44% of the draw units' time, with LVGL's per-frame object walk and draw-task creation a large share of the rest.
+
+Espressif's esp_lvgl_port ESP32-S3 routines were ported (their opaque fill with the color byte-swapped for RGB565_SWAPPED, their copy for swapped-to-swapped images) and measured on hardware (stress, fps): C path 18.3, SIMD 17.5 (no gain, within noise). Upper bounds from skipping the work outright: fills skipped 19.5 (+7%), every blend skipped 22.0 (+20%). So no SIMD routine can make a full redraw more than about 20% faster, and the realistic gain from new hand-written asm for the masked and image cases is perhaps 5-10%. SIMD stays compiled in but off (`>simd=on` to try).
+
+Band height is not the lever either. With a 45 s settle after boot, 72-line bands (5 per frame) and 120-line bands (3) both measured 15.7 fps; runs taken right after a reflash (boot chime, Wi-Fi, SD mount still busy) read lower and are not comparable. The 18.3 baseline above was on a long-running boot with a different UI state, so compare within a series only. The bigger lever for swipes remains animating them from page snapshots.
+
+## Masked-fill PIE asm (T-6114 phase 2, build 97319150 / 706876b)
+
+The hand-written masked colour fill into RGB565_SWAPPED (`muse_mix565s_esp32s3.S`) is bit-exact against LVGL's C loop: `>simdtest=500` gave 0 mismatches. In isolation it is faster on partial masks (about 14-18 cycles/px against 28-30 for C) but slower when every mask byte is 255 (about 14.7 against 11.3-11.9, because the C loop takes a plain-store shortcut there). On the device none of that shows. Skipping masked fills outright raises the stress redraw only from about 15.5 to 16.2 screens/s (+4%), and `>simd=on` against `>simd=off` measured 14.5 and 14.6 screens/s over two alternating runs of each. That settles it: the blend routines are not where the time goes. SIMD stays compiled in and off by default. Any further speedup has to come from rendering less (page snapshots for swipes), moving the draw buffers out of PSRAM (costs internal RAM), or LVGL's per-frame overhead, not from faster pixel loops.

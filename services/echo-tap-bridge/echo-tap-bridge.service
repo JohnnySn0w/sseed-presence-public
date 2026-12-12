@@ -1,0 +1,15 @@
+[Unit]
+Description=Echo tap bridge: MQTT (echo/+/tap/{vad,stt_partial,stt}) -> WebSocket ws://0.0.0.0:8788
+After=network.target mosquitto.service
+
+[Service]
+Type=simple
+WorkingDirectory=~/echo-tap-bridge
+ExecStart=~/echo-tap-bridge/.venv/bin/python ~/echo-tap-bridge/bridge.py
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
