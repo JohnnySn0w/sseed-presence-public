@@ -1,5 +1,12 @@
 # SSEED Presence
 
+[![CI: emitter](https://github.com/JohnnySn0w/sseed-presence-public/actions/workflows/emitter-tests.yml/badge.svg)](https://github.com/JohnnySn0w/sseed-presence-public/actions/workflows/emitter-tests.yml)
+[![CI: Muse host](https://github.com/JohnnySn0w/sseed-presence-public/actions/workflows/muse-host-tests.yml/badge.svg)](https://github.com/JohnnySn0w/sseed-presence-public/actions/workflows/muse-host-tests.yml)
+[![CI: ESP32 P0](https://github.com/JohnnySn0w/sseed-presence-public/actions/workflows/esp32-p0.yml/badge.svg)](https://github.com/JohnnySn0w/sseed-presence-public/actions/workflows/esp32-p0.yml)
+[![Last commit](https://img.shields.io/github/last-commit/JohnnySn0w/sseed-presence-public)](https://github.com/JohnnySn0w/sseed-presence-public/commits/main)
+[![License: MIT](https://img.shields.io/github/license/JohnnySn0w/sseed-presence-public)](LICENSE)
+![Status: active development](https://img.shields.io/badge/status-active%20development-brightgreen)
+
 SSEED is a system of artificial life: artificed systems that germinate, replicate, adapt and sustain themselves, growing into an ecosystem of cooperating agents that lives in symbiosis with the person it serves. **SSEED Presence** is its optional embodiment layer. It covers the small wearable and desk devices that give the system a physical presence: they let it be seen and heard in a room, and let it sense its surroundings in turn. That means ambient status displays, emote faces, speakers and microphones, and wearables.
 
 This repository is the research and tooling behind that layer. It holds reverse-engineering notes on off-the-shelf devices, firmware overlays for an ESP32-S3 presence node, host-side tools for talking to rings and badges over Bluetooth, a small presence emitter, two audio services, and web apps for the Spotify Car Thing.
