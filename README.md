@@ -170,6 +170,10 @@ Kept out of the snapshot on purpose:
 
 Pointers to excluded files are marked as not included in the public snapshot where they appear.
 
+## Support
+
+Support is optional. If the project is useful to you and you would like to help sustain its ongoing development, you can do so through [Patreon](https://patreon.com/Sn0wgramming) or [Ko-fi](https://ko-fi.com/michaelmahan).
+
 ## Licence
 
 MIT; see [`LICENSE`](LICENSE). Third-party components and their licences are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), with a machine-readable inventory in [`licences.csv`](licences.csv) and [`licences.json`](licences.json). `firmware/muse-185b/` includes Apache-2.0 code derived from Meta, Waveshare and Espressif sources; see `firmware/muse-185b/LICENSE.waveshare` and the notices file.
