@@ -83,7 +83,7 @@ Exit: talk to the badge and echo answers through it.
 
 **P4. Any connection (G5).** Add the pluggable transport: a list of known networks plus a phone-hotspot fallback, draining the store after a gap. Exit: walk out of Wi-Fi range and back, and nothing is lost.
 
-**P5. First-class echo node.** On echo's side, a per-device capture_context, broker auth and remote reachability (ADR-225). File this as a ticket to agent_d when P3 is near. Exit: the badge is a named echo satellite, not a tunnelled stand-in.
+**P5. First-class echo node.** On echo's side, a per-device capture_context, broker auth and remote reachability. Exit: the badge is recognized as a named Echo satellite.
 
 **Later.** The XVF3800 front end if the P2 gate fails, a four-mic array, cellular, and a privacy re-scope if the users or the purpose change.
 
@@ -99,42 +99,42 @@ Not yet designed. The principles already fixed:
 
 **Recording and privacy (the operator).** The node is operated by the operator, for himself, in a single-party-consent state. The data is not sold or shared. Recording speech under G3 is accepted on that basis for now. A later change of scope (other users, other jurisdictions, any commercial use) reopens this, and the README's older "no captured stream" input sketch is superseded for this use.
 
-**What qualifies for G4 (the operator).** Defer to how echo-prismatic decides what to act on, because the node is meant to tie into echo. Per agent_d (section 5), echo's edge gate is VAD plus echo cancellation, with no wake word by design. Addressing is decided server-side. So G4 is VAD plus AEC on the node, not an addressing model.
+**What qualifies for G4 (the operator).** The node follows Echo's rules for what to act on. As described in section 5, echo's edge gate is VAD plus echo cancellation, with no wake word by design. Addressing is decided server-side. So G4 is VAD plus AEC on the node, not an addressing model.
 
 **G3 retention (the operator).** "About a day" is a **minimum**: the store holds at least a day and may hold more. Pruning beyond that is a later decision.
 
-## 5. Tie-in to echo-prismatic
+## 5. Integration with Echo
 
-Source: reconciled 2026-11-27 against ratified echo-prismatic ADR-251/253 and the landed Echo/Mote implementations. ADR numbers and `echo-prismatic/...` citations refer to the echo repo.
+This section reflects the Echo and Mote implementations reviewed on 2026-11-27.
 
-**How echo decides what to act on.** Echo deliberately has **no wake word**: no code path may make an address token a precondition (spec conformance test), and "Echo" is only an STT vocabulary bias. The only gates before STT are **Silero VAD** (ADR-209; threshold 0.5, 250 ms minimum speech, 500 ms silence) and **edge-local echo cancellation** on the capture device, which uses the device's own playback as the reference (ADR-229, ADR-232). Everything after that is server-side:
+**How echo decides what to act on.** Echo deliberately has **no wake word**: no code path may make an address token a precondition (spec conformance test), and "Echo" is only an STT vocabulary bias. The only gates before STT are **Silero VAD** (threshold 0.5, 250 ms minimum speech, 500 ms silence) and **edge-local echo cancellation** on the capture device, which uses the device's own playback as the reference. Everything after that is server-side:
 - STT diarization and speaker identification against enrolled voices.
-- A self-echo guard that drops transcripts overlapping Echo's recent replies (ADR-233).
-- Identify-then-authorize, where unknown speakers get a guest tier (ADR-237) and enrollment is voice-initiated (ADR-226).
-- An LLM address gate that detects device-directed speech (ADR-236, 241, 244, 245).
-- A full classify that drops anything with nothing to do or say. Speaking is a deliberate tool call (ADR-213).
+- A self-echo guard that drops transcripts overlapping Echo's recent replies.
+- Identify-then-authorize, where unknown speakers get a guest tier and enrollment is voice-initiated.
+- An LLM address gate that detects device-directed speech.
+- A full classify that drops anything with nothing to do or say. Speaking is a deliberate tool call.
 
 **What this means for G4.** Because the node mirrors echo, its edge gate is **VAD plus AEC, not an addressing model**. The node streams VAD-positive, echo-cancelled speech whenever a backhaul is up and stores it locally (G3). When no backhaul is up, the G3 store holds it for later upload. Addressing, identity and actionability stay server-side, where echo already decides them. This makes G4 a solved, small problem on the ESP32-S3: ESP-SR's AFE (AEC, noise suppression, beamforming) plus a VAD tuned to echo's Silero parameters. The node beamforms its array down to the **mono** stream echo expects.
 
-**Voice in contract (ADR-251/253, as built).**
+**Voice in contract.**
 - A provisioned Mote authenticates as its own device principal (`dev-<slug>`) and publishes EPC1-stamped 16 kHz mono s16le to `echo/<device-principal>/input/pcm_stamped`; its playback and progress topics use the same principal namespace. The firmware derives those topic strings from the provisioned username (`firmware/muse-185b/muse_sseed_voice.c:2184`).
-- Username plus per-device secret activates the provisioned path, and the firmware can store a broker CA for `mqtts://` verification (`firmware/muse-185b/muse_sseed_voice.c:2175`, `firmware/muse-185b/muse_sseed_voice.c:2184`, `firmware/muse-185b/muse_sseed_voice.c:2498`). An approved deployment must provision `mqtts://` plus its CA and enforce ADR-251's rule that every listener beyond loopback uses TLS; the firmware still accepts `mqtt://`, so this is a deployment/broker gate rather than a firmware invariant.
-- Echo subscribes to `echo/+/input/pcm_stamped`, but ingests only principals present in its device registry. Each registered principal maps to its current `capture_context_id` (a room or `mobile`); unregistered devices and non-device principals are inert (`echo-prismatic/crates/echo-adapter-mqtt-audio-source/src/registry.rs:1`, `echo-prismatic/crates/echo-adapter-mqtt-audio-source/src/registry.rs:218`).
+- Username plus per-device secret activates the provisioned path, and the firmware can store a broker CA for `mqtts://` verification (`firmware/muse-185b/muse_sseed_voice.c:2175`, `firmware/muse-185b/muse_sseed_voice.c:2184`, `firmware/muse-185b/muse_sseed_voice.c:2498`). An approved deployment must provision `mqtts://` plus its CA and require TLS for every broker listener beyond loopback. The firmware still accepts `mqtt://`, so deployment configuration enforces this requirement.
+- Echo subscribes to `echo/+/input/pcm_stamped`, but ingests only principals present in its device registry. Each registered principal maps to its current `capture_context_id` (a room or `mobile`). Unregistered devices and non-device principals are inert.
 - EPC1 carries the capture clock and sequence information; device identity comes from the authenticated principal/topic rather than the audio payload. Speechmatics remains the wired STT backend.
-- Migration remains explicit: an unprovisioned Mote keeps the old LAN bridge and shared topics, and Echo keeps the unscoped raw/stamped inputs while legacy publishers remain (`firmware/muse-185b/muse_sseed_voice.c:2194`; `echo-prismatic/crates/echo-adapter-mqtt-audio-source/src/registry.rs:218`). This compatibility path is not the target security model.
+- Migration remains explicit: an unprovisioned Mote keeps the old LAN bridge and shared topics, and Echo keeps the unscoped raw/stamped inputs while legacy publishers remain (`firmware/muse-185b/muse_sseed_voice.c:2194`). This compatibility path is not the target security model.
 
 **Voice out contract (G2).**
 - A provisioned device subscribes only to its own `echo/<device-principal>/tap/tts_raw`, `.../tts_raw_eos`, and `.../tts` topics, and publishes acknowledgements on its own `.../tts_progress` topic (`firmware/muse-185b/muse_sseed_voice.c:2188`, `firmware/muse-185b/muse_sseed_voice.c:2363`, `firmware/muse-185b/muse_sseed_voice.c:2456`). The daemon also retains context taps for non-device consumers during migration.
 - The `tts_raw` topic (QoS 0) carries JSON chunks. Each has an envelope (correlation_id, capture_context_id) and data: voice, sample_rate 16000, sample_count, chunk_index, start_sample, is_final, and pcm as base64 s16le mono.
 - Full streaming chunks carry 6400 PCM bytes (about 200 ms); a final remainder may be smaller, and messages can reach about 100 KB (the broker max packet is 4 MB).
-- Batch TTS completes with `is_final: true` on its single `tts_raw` chunk and emits no EOS topic. Streaming chunks carry `is_final: false` and finish with one separate, audio-free QoS-1 `.../tap/tts_raw_eos` marker (`echo-prismatic/crates/echo-adapter-speechmatics-tts/src/lib.rs:595`, `echo-prismatic/crates/echo-adapter-speechmatics-tts/src/lib.rs:670`).
+- Batch TTS completes with `is_final: true` on its single `tts_raw` chunk and emits no EOS topic. Streaming chunks carry `is_final: false` and finish with one separate, audio-free QoS-1 `.../tap/tts_raw_eos` marker.
 - Lifecycle events (tts.started, tts.completed, tts.killed) go on `.../tap/tts`.
-- Barge-in: the renderer stops on tts.killed and acks on `.../tap/tts_progress` (ADR-239).
+- Barge-in: the renderer stops on tts.killed and acks on `.../tap/tts_progress`.
 - On the node, the ESP32 MQTT client's receive buffer must be sized for these messages.
 - The AEC reference is this same playback stream.
 
-**Edge devices in echo today.** The Mote firmware and Echo's multi-device ingest are built. Device identity and authorization are keyed by the stable `dev-<slug>` principal; capture context is a changeable registry label, not a security boundary (`echo-prismatic/crates/echo-adapter-mqtt-audio-source/src/registry.rs:1`). Echo gives each registered device its own input pipeline, so N>1 no longer shares one default stream (`echo-prismatic/crates/echo-adapter-mqtt-audio-source/src/lib.rs:278`). ADR-229 still positions echo-edge-audio as the shared AEC path for future satellites.
+**Edge devices in echo today.** The Mote firmware and Echo's multi-device ingest are built. Device identity and authorization are keyed by the stable `dev-<slug>` principal, independently of capture-context assignments. Capture context is a changeable registry label. Echo gives each registered device its own input pipeline, so N>1 no longer shares one default stream. The edge-audio adapter is the planned shared AEC path for future satellites.
 
-**Remaining deployment work.** The old bridge/no-auth path is migration-only. A real deployment still has to provision the device in Echo's registry and broker, install its secret and CA, and expose an approved TLS listener under ADR-251's network and operator gates. Mutual TLS and automatic room assignment remain later upgrades; neither changes the device principal or topic shape.
+**Remaining deployment work.** The old bridge/no-auth path is migration-only. A real deployment still has to provision the device in Echo's registry and broker, install its secret and CA, and expose an approved TLS listener under the network and operator approvals for that deployment. Mutual TLS and automatic room assignment are planned upgrades that preserve the device principal and topic shape.
 
-**Unverified (agent_d).** The live echo-demo.toml was not read, and whether the live edge publishes continuously or gates locally is unknown. ADR-229 implies continuous publishing after AEC.
+**Deployment verification.** The design calls for continuous publishing after AEC. Whether the deployed edge streams continuously or gates locally still needs verification.

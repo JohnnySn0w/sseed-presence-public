@@ -1,15 +1,17 @@
-# **SOURCE_NAME**
+# Car Thing apps
 
-**SOURCE_DESCRIPTION**
-
-Webapps for the Spotify Car Thing running [bridgething](https://bridgething.com).
+SSEED Presence includes a display app and a microphone publisher for the
+Spotify Car Thing running [bridgething](https://bridgething.com).
 
 ## First run
 
-1. Push this repo to `https://github.com/JohnnySn0w/sseed-presence`.
-2. In **Settings > Pages**, set the source to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
+Run these commands from the repository root.
 
-The catalog is published to `https://johnnysn0w.github.io/sseed-presence/catalog.v1.json`, which can be submitted to <bridgething.com/apps>
+```sh
+cd carthing
+bun install --frozen-lockfile
+bun run check
+```
 
 ## Develop
 
@@ -38,14 +40,18 @@ bun run new home --launcher         # a replacement home screen
 bun run new hud --overlay           # a system overlay drawn over every webapp
 ```
 
-## Ship
+## Version and publish a catalog
 
 ```sh
 bun run bump presence patch -m "Fix the wind direction arrow"
-git commit -am "presence: fix the wind direction arrow" && git push
 ```
 
-Pushing to main builds the apps and regenerates the catalog.
+The bundled publishing workflow runs when `carthing/` is the root of its
+own repository. Set `homepage` and `base_url` in [source.json](source.json)
+for that repository and its Pages site. Update `homepage` and `source` in
+the [Presence catalog](apps/presence/catalog.json) and the
+[microphone publisher catalog](apps/mic-publisher/catalog.json) before configuring
+GitHub Pages and publishing.
 
 ## Agent skill
 

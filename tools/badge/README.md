@@ -1,8 +1,9 @@
-# tools/badge — BLE badge scripts (SSEED-presence)
+# BLE badge tools
 
-> Note: the `.patch` files referenced here are not included in this public snapshot.
-
-Small, self-contained scripts used to identify and drive the display badges (see `inventory/` for the devices and `notes/2026-09-21-badge-hacking-runbook.md` for the plan/findings). They run on the machine that has a Bluetooth radio near the badges (currently the operator's Windows 11 laptop, native `bleak` — no BlueZ/WSL needed).
+These scripts identify display badges and send content over Bluetooth LE.
+Run them from a machine with a Bluetooth radio in range of the badge. The
+[badge runbook](../../notes/2026-09-21-badge-hacking-runbook.md) records the
+tested devices and protocol observations.
 
 **Interpreter:** on the Store-Python laptop use the launcher `py` (real Python 3.13); `python`/`python3`/`pip` are Store stubs, so use `py -m pip`.
 
@@ -60,21 +61,11 @@ Known badge MACs: E92 `00:00:5E:00:53:4A`, H01 `00:00:5E:00:53:8C`, SuperBand BG
 
 **Safety:** everything here is read-only recon or stock-protocol display pushes. No custom firmware is flashed to any unit before a byte-exact OEM dump of that unit exists (see the runbook's Phase 2 gate).
 
-## Building custom firmware (sudo-free, on the Linux build seat)
+## Firmware scope
 
-The DG01/E87 custom firmware is built from the ElectronicCats `jieli-ble-badge-research` repo (JieLi SDK submodule + `badge-menu.patch` + pi32v2 clang), on the Linux build seat, not the laptop. Its scripts and the SDK Makefile assume the toolchain lives at `/opt/jieli`, created by a `sudo` symlink. On a seat without passwordless sudo, apply `jieli-build-sudofree.patch` to the ecats clone so the build honors a `JIELI_ROOT` env var instead. (The SDK Makefile builds `CC := $(TOOL_DIR)/clang` as an absolute path, so the patch also passes `TOOL_DIR=` on the make line, where a command-line assignment overrides the makefile's `:=`.)
-
-```
-git -C <ecats-clone> apply /path/to/jieli-build-sudofree.patch
-cd <ecats-clone>
-git submodule update --init --depth 1 tools/community-re/jieli-sdks/e_badge_707_sdk_200
-./scripts/setup-jieli-toolchain.sh                              # extracts to tools/jieli-toolchain (symlink now best-effort)
-./scripts/setup-badge-build.sh --skip-toolchain --chipkey none  # applies badge-menu.patch + downloads postbuild tools
-JIELI_ROOT=$PWD/tools/jieli-toolchain \
-  ./scripts/build-badge-fw.sh --board dg01 --ota --chipkey b165
-```
-
-Output: `firmware-builds/custom-fw-dg01-<utc>.ufw` (RCSP path, `qix rcsp-flash`) plus a `-qix.ufw` (Qix custom-to-custom, no battery gate). Full journey in the runbook's "Phase 2/3 build" section. Note: the post-build tools ARE required for DG01, whose OTA image is the native `update.ufw` (only the E87 app-only path can skip them).
+The custom firmware patches and build artifacts are outside this public
+snapshot. The included stock-protocol tools cover discovery and display
+updates.
 
 ## Status (2026-09-29)
 

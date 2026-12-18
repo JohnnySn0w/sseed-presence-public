@@ -1,103 +1,22 @@
-# tools/colmi — Colmi R09 biosignal pipeline (the hypervisor)
+# Colmi R09 tools
 
-> Note: the database ingest, dashboard and laptop-poller pipeline described below is not included in this public snapshot.
+This directory contains Bluetooth LE discovery and diagnostics for the Colmi
+R09 smart ring. Start with [read-only discovery](#read-only-discovery) below
+or the [BLE capture playbook](../../notes/2026-09-22-r09-ble-capture-playbook.md).
+The private database ingest, scheduled sync, and laptop poller are outside
+this snapshot.
 
-Reads the Colmi R09 smart-ring's biosignals over BLE into a Postgres store on
-the hypervisor. See the full build + gotchas in
-[`notes/2026-09-22-r09-biosignal-pipeline-poc.md`](../../notes/2026-09-22-r09-biosignal-pipeline-poc.md).
-Arc ticket: T-3926 (resolved) under T-3924.
+## Included diagnostics
 
-Topology: ring (BLE) -> the lab VM `ring-vm` (reader) -> Postgres in the database container
-`ring-sensor` (store). Reach: `ssh -J root@198.51.100.24 agent_b@203.0.113.198`.
+- [probe.py](probe.py) scans for the ring and reads standard device information.
+- [gatt_enum.py](gatt_enum.py) lists services and characteristics.
+- [gatt_dump.py](gatt_dump.py) also reads characteristic values.
+- [read_info.py](read_info.py) reads the ring identity and readable vendor characteristics.
+- [rssi.py](rssi.py) measures advertisement signal strength.
 
-## Files
-
-- `pg_bootstrap.sh` — bootstraps the store INSIDE the database container. Run once:
-  `ssh root@198.51.100.24 'pct exec 206 -- bash -s' < pg_bootstrap.sh`.
-  Idempotent; generates the writer password into `/root/ring_db.env` (never
-  printed). Creates DB `biosignals`, role `ring_writer`, the `ring_biosignals`
-  table, and the `uq_ring_sample` unique index. Uses TimescaleDB if available,
-  else plain Postgres (trixie has no Timescale package yet).
-- `ring_schema.sql` — the table definition on its own (reference / re-apply).
-- `ring_ingest.py` — runs on the lab VM (venv `~/colmi`). Reads env from
-  `~/ring_db.env`. Modes:
-  - `--selftest` — prove the VM->store write path (no ring).
-  - (default) — connect to the ring, read battery + device info + HR log +
-    realtime HR/SpO2 + steps, insert `ON CONFLICT DO NOTHING`.
-  - `--show N` — dump the N most recent rows + per-metric counts.
-- `gatt_dump.py` — read-only GATT profile dump that also READS each readable
-  characteristic's value; heavier, can drop on a marginal link. NO writes.
-- `gatt_enum.py` — read-only GATT enumeration (services/chars/descriptors, no
-  value reads); lighter than `gatt_dump.py`, survives a marginal link. Use this
-  to map the OTA/DFU surface (custom service `de5bf728…`, Tencent `0xFEE7`).
-- `read_info.py` — read-only pull of the ring's identity + readable vendor
-  characteristics (HW/FW/serial/System ID, FEE7 chars) to fingerprint the chip.
-- `rssi.py` — measure the ring's advertisement RSSI via a bleak scan (radio /
-  placement diagnostics; ~-66 dBm at 2-3in with the current BCM dongle).
-- `temp_probe2.py` — read-only probe of the temperature path: cmd 115 is the
-  Device-Notify channel (returns a status byte, not temp); temp needs the
-  on-ring measurement setting enabled (a WRITE) + worn. Captures all packets.
-
-See the RE deep-dive notes for the DFU/OTA protocol and chip details:
-`notes/2026-09-22-r09-chip-ota-re-findings.md` + `-r09-dfu-ota-nosh118-deepdive.md`.
-
-## Notes
-
-- Live HR/SpO2 need the ring WORN (optical sensor needs skin contact); they read
-  empty while it is charging or off-body.
-- Temperature is NOT in the tahnok client; it comes from big-data `0x25`, decoded in
-  `r09_metrics.py` and pulled by `r09_full_sync.py` (wired, T-3977).
-- The link is marginal (~-96 dBm by the dongle): `ring_ingest.py` retries whole
-  connects, and its `RobustClient` settles + retries `start_notify` to get past
-  BlueZ ATT `0x0e`. A reconnect right after a disconnect fails service discovery
-  until the ring advertises again (see §Recurring sync). Keep the ring close.
-- Every explicit BLE scan must be wall-clock bounded. An unbounded bleak/WinRT
-  `discover()` hung ~8 h on the operator's laptop and leaked ~8 GB of Bluetooth-driver
-  nonpaged pool (T-4028). Wrap `BleakScanner.discover` / `find_device_by_address`
-  in `asyncio.wait_for`, prefer the disposed `async with BleakScanner()` pattern,
-  and give one-shot scripts an `os._exit` watchdog. `test_ble_bounded.py` enforces
-  the bound repo-wide (T-4574): run `python3 -m unittest test_ble_bounded` from
-  this directory before committing BLE code.
-
-## Recurring sync (T-3977)
-
-`r09_sync_if_present.py` runs from `r09-sync.timer` on the lab VM (system unit, `User=agent_b`,
-every 20 min plus up to 2 min jitter, syncing at most every 3h via a success stamp, so the ring is pulled within ~20 min of coming into range (T-3978); unit files in `systemd/`). It passive-scans first and
-syncs only if the ring is advertising, which it does only while nothing else holds a connection.
-So it skips cleanly when the ring is away or connected to the operator's phone or laptop, and the
-unattended run never requests realtime HR/SpO2 (those fire the optical sensor). When seen it
-pulls `r09_full_sync` (temperature, sleep, spo2, stress, hrv) and then `ring_ingest` (battery,
-HR log for today and yesterday, steps), waiting for the ring to re-advertise between the two
-because an immediate reconnect fails service discovery. Inserts dedupe on (device, metric, ts).
-Exit 0 means synced or skipped; exit 1 means the ring was seen but a phase failed (the marginal
-link does this now and then; the next run catches up).
-
-Timestamps are tz-aware in `R09_TZ` (default operator local tz): the ring keeps local wall-clock.
-
-Stop: `sudo systemctl disable --now r09-sync.timer`. Logs: `journalctl -u r09-sync.service`.
-
-## Laptop poller (T-3979)
-
-`r09_laptop_poller.py` (plus `laptop/start-tray.cmd`, `laptop/install-autostart.cmd`) is
-staged on the operator's laptop in `C:\Users\<user>\r09poller\` next to copies of `r09_full_sync.py`,
-`r09_metrics.py` and `ring_ingest.py`. It runs on the non-Store Python 3.10 with its deps in the
-isolated `C:\Users\<user>\r09lib` (`pip install --target`; colmi-r02-client with
-`--no-deps --ignore-requires-python`, it imports fine on 3.10), never the global site. Every 5 min
-it passive-scans, pulls the same set as the hypervisor timer when the ring is free, and appends to
-`%LOCALAPPDATA%\r09\spool.sqlite` (UNIQUE device/metric/ts, a `forwarded` flag, and a `polls`
-log). `--once` / `--status` for testing over SSH; `--tray` for the desktop icon (grey absent,
-green ok, amber partial, red failed; menu: Sync now, Open spool folder, Quit).
-
-Forwarding (the operator OK): each tick, unsent spool rows are copied to the database container as the
-insert-only `ring_laptop` role (`pg_laptop_role.sh`, run inside the database container), over the home LAN or, from
-anywhere on the private network, via the hypervisor's `ring-pg-private network` socket proxy (`systemd/ring-pg-private network.*`,
-bound to 198.51.100.24:5432 only; `pg_private network_proxy_hba.sh` makes the database container admit only ring_laptop
-from the proxy's origin 203.0.113.216). Disable: `systemctl disable --now ring-pg-private network.socket` on the hypervisor. using a bare `ON CONFLICT DO NOTHING` because a named conflict target
-would need SELECT. The credential is `ring_db_laptop.env` next to the poller on the laptop
-(not in git). The spool keeps every row as the offline/failover copy. Revoke:
-`DROP ROLE ring_laptop` plus its pg_hba line, and delete the env file.
-
-Still to do: first live run with the ring present, then `install-autostart.cmd`.
+Keep the ring close and close other apps that might hold its BLE connection.
+Live heart rate and oxygen measurements require skin contact. The
+[test_ble_bounded.py](test_ble_bounded.py) checks cover time limits for BLE scans.
 
 ## Raw-PPG reverse-engineering (T-3973)
 
@@ -115,12 +34,11 @@ Key results (see the note's dated sections for the full chain):
 3. **EGRESS RESOLVED → option 4.** `FUN_0082c4e0 → FUN_0083a3c6` is an overlay-resident, UNGATED
    GATT-notify to **de5bf729** (the big-data channel), egress PROVEN by the working `r09_full_sync`.
    The path forward is a CFW that hooks the live optical sample (SRAM `0x209ccc`) and emits it as a
-   `BC` frame via `FUN_0082c4e0`. Decompiled app + Ghidra assets: the GPU box `~/qring_re` +
-   `~/tools/r09proj.*`; egress RE dumps in `~/qring_re/r09_out/`.
+   `BC` frame via `FUN_0082c4e0`.
 
-⚠ **`r09_rawppg_rt.bin` (option-2 build) is a DUD — do NOT flash it** (it emits via SEND_FN, which
-does not reach BLE). Any flash stays reserved: needs the T-4028 laptop reboot + a recovery net +
-explicit the operator go.
+The experimental option-2 image is unsuitable for flashing. Device-specific
+verification, a recovery method, and operator approval are prerequisites
+for any flash.
 
 RE tools (all bounded scans + `os._exit` one-shot watchdog per T-4028):
 - `r09_ecg_measure.py` — triggers the Oudmon single-measure-ECG big-data command (opcode 120) on
@@ -189,7 +107,7 @@ A 12-second scan succeeded with 24 BLE devices; none had a name containing
 devices; approved host execution could enumerate hardware and scan successfully.
 A subsequent scan found `R09_XXXX`; connection, service enumeration, and standard
 identity reads succeeded. Reported hardware: **`RT09_V3.1`**. Reported firmware:
-**`RT09_3.10.22_260420`**. Full capture is local at `scratch/colmi-r09-gatt.json`.
+**`RT09_3.10.22_260420`**.
 This is an observed nearby R09; physical ownership has not been independently
 confirmed. The identity strings do not by themselves prove the exact silicon.
 
